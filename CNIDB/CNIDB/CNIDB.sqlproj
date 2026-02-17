@@ -132,6 +132,9 @@
     <Build Include="dbo\Tables\ValidationResult.sql" />
     <Build Include="dbo\Tables\HigbeeStatusLogs.sql" />
     <Build Include="dbo\Tables\DPPContactJsonDetails.sql" />
+    <Build Include="dbo\Tables\LeadManagement_Lead.sql" />
+    <Build Include="dbo\Tables\LeadManagement_ClientEnrollment.sql" />
+    <Build Include="dbo\Tables\LeadManagement_EnrollmentDebt.sql" />
     <Build Include="dbo\Stored Procedures\UpsertAffCreditorMappings.sql" />
     <Build Include="dbo\Stored Procedures\UpdateCreditorMapping.sql" />
     <Build Include="dbo\Stored Procedures\UpdateClientCoAppId.sql" />
@@ -145,6 +148,7 @@
     <Build Include="dbo\Stored Procedures\GetAffCreditorMapping.sql" />
     <Build Include="dbo\Stored Procedures\DeleteCreditorMapping.sql" />
     <Build Include="dbo\Stored Procedures\CheckClientsInProcessingStatusForMoreThan2Hours.sql" />
+    <Build Include="dbo\Stored Procedures\MigrateLegacySetupToLeadManagement.sql" />
     <Build Include="Client\Stored Procedures\UWAddDPPDocumentsLog.sql" />
     <Build Include="Client\Stored Procedures\UpdateCreditorMapping.sql" />
     <Build Include="Client\Stored Procedures\InsertDebtData.sql" />
