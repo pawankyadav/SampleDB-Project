@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>CNIDB</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{0ba87628-1629-4975-8842-72de4f2e2850}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql150DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>CNIDB</RootNamespace>
+    <AssemblyName>CNIDB</AssemblyName>
+    <ModelCollation>1033,CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+    <DefaultCollation>SQL_Latin1_General_CP1_CI_AS</DefaultCollation>
+    <DefaultFilegroup>PRIMARY</DefaultFilegroup>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="dbo\" />
+    <Folder Include="dbo\Tables\" />
+    <Folder Include="Security\" />
+    <Folder Include="dbo\Stored Procedures\" />
+    <Folder Include="Client\" />
+    <Folder Include="Client\Stored Procedures\" />
+    <Folder Include="dbo\User Defined Types\" />
+    <Folder Include="Higbee\" />
+    <Folder Include="Higbee\Tables\" />
+    <Folder Include="dbo\Views\" />
+    <Folder Include="dbo\Functions\" />
+    <Folder Include="Client\User Defined Types\" />
+    <Folder Include="Publish Profiles" />
+    <Folder Include="Scripts" />
+    <Folder Include="Scripts\PostDeploymentScripts" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="dbo\Tables\higbee.sql" />
+    <Build Include="dbo\Tables\SETUPCLT.sql" />
+    <Build Include="dbo\Tables\AcceptableStates.sql" />
+    <Build Include="dbo\Tables\SetupStatusTracking.sql" />
+    <Build Include="dbo\Tables\CreditorIdMappingDPP.sql" />
+    <Build Include="dbo\Tables\BudgetInfoType.sql" />
+    <Build Include="dbo\Tables\AffiliateSource.sql" />
+    <Build Include="dbo\Tables\AffiliateBudgetInfo.sql" />
+    <Build Include="dbo\Tables\AffiliateBudgetInfoMappingWithAtlas.sql" />
+    <Build Include="dbo\Tables\SETUPCR.sql" />
+    <Build Include="Security\DBUSER.sql" />
+    <Build Include="dbo\Stored Procedures\spClientCancel.sql" />
+    <Build Include="dbo\Stored Procedures\uspClientCan.sql" />
+    <Build Include="dbo\Stored Procedures\uspUPDSLDRGRP.sql" />
+    <Build Include="dbo\Stored Procedures\SP_GetClients.sql" />
+    <Build Include="dbo\Stored Procedures\SP_InsertClient.sql" />
+    <Build Include="dbo\Stored Procedures\SP_GetHSClients.sql" />
+    <Build Include="dbo\Stored Procedures\SP_UpdateHSClient.sql" />
+    <Build Include="dbo\Stored Procedures\SP_GetHSClientCnt.sql" />
+    <Build Include="dbo\Stored Procedures\SP_UpdateHSClientId.sql" />
+    <Build Include="dbo\Stored Procedures\SP_InsertHSClient.sql" />
+    <Build Include="dbo\Stored Procedures\PushClientData.sql" />
+    <Build Include="dbo\Stored Procedures\AddSetupCR.sql" />
+    <Build Include="dbo\Stored Procedures\AffiliateClientIdExists.sql" />
+    <None Include="dbo\Stored Procedures\SyncCreditScoreFromDWToUW.sql" />
+    <Build Include="dbo\Stored Procedures\AddAffiliateBudgetInfo.sql" />
+    <Build Include="Client\Stored Procedures\GetClientDataForHigbee.sql" />
+    <Build Include="Client\Stored Procedures\GetClientDebtDataForHigbee.sql" />
+    <Build Include="Client\Stored Procedures\GetClientBudgetInfoDataForHigbee.sql" />
+    <Build Include="dbo\Stored Procedures\GetSyncBAccounts.sql" />
+    <Build Include="dbo\Stored Procedures\SP_GetClientStatusByEnrollmentDate.sql" />
+    <Build Include="Client\Stored Procedures\GetSalesAffiliateId.sql" />
+    <Build Include="Client\Stored Procedures\GetClient.sql" />
+    <Build Include="Client\Stored Procedures\SetHigbeeDebtStatus.sql" />
+    <Build Include="Client\Stored Procedures\SetHigbeeStatus.sql" />
+    <Build Include="dbo\Stored Procedures\sp_DumpSQL.sql" />
+    <Build Include="dbo\Stored Procedures\sp_DumpRoleMembership.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Deadlocks.sql" />
+    <Build Include="dbo\Stored Procedures\sp_PercentComplete.sql" />
+    <Build Include="dbo\Stored Procedures\sp_WhatIsRunning.sql" />
+    <Build Include="dbo\Stored Procedures\sp_DatabaseLogStatus.sql" />
+    <Build Include="dbo\User Defined Types\dtAddAffiliateBudgetInfo.sql" />
+    <Build Include="Security\Client.sql" />
+    <Build Include="Security\DBUSER_1.sql" />
+    <Build Include="dbo\Tables\ClientStatus.sql" />
+    <Build Include="dbo\Tables\AffCreditorMapping.sql" />
+    <Build Include="dbo\Stored Procedures\InsertAffCreditorMapping.sql" />
+    <Build Include="dbo\User Defined Types\ClientList.sql" />
+    <None Include="dbo\Stored Procedures\SyncCreditScoreFromDWToUW_1.sql" />
+    <Build Include="Client\Stored Procedures\UpdateMassPushStatus.sql" />
+    <Build Include="Client\Stored Procedures\AddUnEnrolledDebt.sql" />
+    <Build Include="Client\User Defined Types\UnEnrolledDebtType.sql" />
+    <Build Include="dbo\Tables\ValidationRuleCategory.sql" />
+    <Build Include="dbo\Tables\ValidationRule.sql" />
+    <Build Include="dbo\Tables\ValidationResult.sql" />
+    <Build Include="dbo\Tables\HigbeeStatusLogs.sql" />
+    <Build Include="dbo\Tables\DPPContactJsonDetails.sql" />
+    <Build Include="dbo\Stored Procedures\UpsertAffCreditorMappings.sql" />
+    <Build Include="dbo\Stored Procedures\UpdateCreditorMapping.sql" />
+    <Build Include="dbo\Stored Procedures\UpdateClientCoAppId.sql" />
+    <Build Include="dbo\Stored Procedures\SyncCSFromDWUnderwritingToUW.sql" />
+    <Build Include="dbo\Stored Procedures\SyncCreditScoreFromDWToUW_2.sql" />
+    <Build Include="dbo\Stored Procedures\InsertLog.sql" />
+    <Build Include="dbo\Stored Procedures\InsertHigbeeStatusLog.sql" />
+    <Build Include="dbo\Stored Procedures\InsertCreditorMapping.sql" />
+    <Build Include="dbo\Stored Procedures\GetClientsHavingCoApp.sql" />
+    <Build Include="dbo\Stored Procedures\GetAtlasCreditors.sql" />
+    <Build Include="dbo\Stored Procedures\GetAffCreditorMapping.sql" />
+    <Build Include="dbo\Stored Procedures\DeleteCreditorMapping.sql" />
+    <Build Include="dbo\Stored Procedures\CheckClientsInProcessingStatusForMoreThan2Hours.sql" />
+    <Build Include="Client\Stored Procedures\UWAddDPPDocumentsLog.sql" />
+    <Build Include="Client\Stored Procedures\UpdateCreditorMapping.sql" />
+    <Build Include="Client\Stored Procedures\InsertDebtData.sql" />
+    <Build Include="Client\Stored Procedures\InsertClientData.sql" />
+    <Build Include="Client\Stored Procedures\GetValidationRulesViaCategory.sql" />
+    <Build Include="Client\Stored Procedures\GetDPPValidationResultByContactJsonDetailId.sql" />
+    <Build Include="Client\Stored Procedures\GetDPPValidationResult.sql" />
+    <Build Include="Client\Stored Procedures\GetClientUWStatus.sql" />
+    <Build Include="Client\Stored Procedures\DisableDPPContactJsonDetails.sql" />
+    <Build Include="Client\Stored Procedures\AddDPPValidation.sql" />
+    <Build Include="Client\Stored Procedures\AddDPPContactJsonDetails.sql" />
+    <Build Include="dbo\User Defined Types\ValidationResult.sql" />
+    <Build Include="dbo\User Defined Types\AffCreditorMappingTVP.sql" />
+    <None Include="Scripts\PostDeploymentScripts\ValidationRule.sql" />
+    <None Include="Scripts\PostDeploymentScripts\ValidationRuleCategory.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Publish Profiles\CNI-QA-DEPLOY.publish.xml" />
+    <None Include="CNIDB_QA_TEST.publish.xml" />
+    <None Include="CNIDB_PROD.publish.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <PostDeploy Include="Scripts\PostDeployment.sql" />
+  </ItemGroup>
+</Project>

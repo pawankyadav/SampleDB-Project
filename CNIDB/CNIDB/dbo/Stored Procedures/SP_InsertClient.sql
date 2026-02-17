@@ -1,0 +1,11 @@
+﻿
+CREATE PROCEDURE SP_InsertClient 
+	@CLTID int
+AS
+BEGIN
+	
+	SET NOCOUNT ON;
+	
+	INSERT INTO NOTES (NTCLTID,NTTYP,NTDTE,NTREAS,NTWHO,NTNOTE,NTFLG) VALUES (@CLTID,'Hubspot',GETDATE(),'WelcomeLetter','Hubspot','Welcome Letter Sent', 6000)
+
+END

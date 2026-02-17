@@ -1,0 +1,27 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34902.65
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "CNIDB", "CNIDB\CNIDB.sqlproj", "{0BA87628-1629-4975-8842-72DE4F2E2850}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0BA87628-1629-4975-8842-72DE4F2E2850}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0BA87628-1629-4975-8842-72DE4F2E2850}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0BA87628-1629-4975-8842-72DE4F2E2850}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{0BA87628-1629-4975-8842-72DE4F2E2850}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0BA87628-1629-4975-8842-72DE4F2E2850}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0BA87628-1629-4975-8842-72DE4F2E2850}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {645FCE07-8035-46B3-B082-ED374B147246}
+	EndGlobalSection
+EndGlobal

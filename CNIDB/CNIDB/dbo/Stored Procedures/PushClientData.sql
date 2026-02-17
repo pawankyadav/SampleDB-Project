@@ -1,0 +1,77 @@
+﻿CREATE PROCEDURE [dbo].[PushClientData]                      
+    @AffiliateId VARCHAR(100) = NULL,        
+	@AffiliateClientMetaInfo VARCHAR(100) = NULL,      
+    @SubAffiliateId VARCHAR(100) = NULL,                    
+    @FirstDepositDate SMALLDATETIME = NULL,                      
+    @LastDepositDate SMALLDATETIME = NULL,                      
+    @DepositDay NVARCHAR(4) = NULL,                      
+    @SplitDepositDay NCHAR(4) = NULL,                      
+    @SplitAmount1 MONEY = NULL,                      
+    @SplitAmount2 MONEY = NULL,                      
+    @FirstName NVARCHAR(100) = NULL,                      
+    @MiddleName VARCHAR(50) = NULL,                      
+    @LastName NVARCHAR(100) = NULL,                      
+    @MaidenName VARCHAR(50) = NULL,                      
+    @ClientSsn NVARCHAR(30) = NULL,                      
+    @ClientDateOfBirth SMALLDATETIME = NULL,                      
+    @CoFirstName NVARCHAR(100) = NULL,                      
+    @CoMiddleName VARCHAR(50) = NULL,                      
+    @CoLastName NVARCHAR(100) = NULL,                      
+    @CoMaidenName VARCHAR(50) = NULL,                      
+    @CoClientSsn NVARCHAR(30) = NULL,                      
+    @CoClientDateOfBirth SMALLDATETIME = NULL,                      
+    @HomePhone NVARCHAR(40) = NULL,                      
+    @WorkPhone NVARCHAR(40) = NULL,                      
+    @ClientEmail NVARCHAR(100) = NULL,                      
+    @CoClientEmail NVARCHAR(50) = NULL,                      
+    @PhysicalAddress NVARCHAR(100) = NULL,                      
+    @PhysicalAddressCity NVARCHAR(100) = NULL,                      
+    @PhysicalAddressState NVARCHAR(4) = NULL,                      
+    @PhysicalAddressZIP NVARCHAR(24) = NULL,                      
+    @MailingAddress NVARCHAR(100) = NULL,                      
+    @MailingAddressCity NVARCHAR(100) = NULL,                      
+    @MailingAddressState NVARCHAR(4) = NULL,                      
+    @MailingAddressZIP NVARCHAR(24) = NULL,                      
+    @BankName NVARCHAR(100) = NULL,                      
+    @BankRoutingNumber NVARCHAR(100) = NULL,                      
+    @BankAccountNumber NVARCHAR(100) = NULL,                      
+    @BankAccountType NVARCHAR(100) = NULL,                      
+    @SalesRepEmail NVARCHAR(100) = NULL,                      
+    @SalesRepEmail2 NVARCHAR(100) = NULL,                      
+    @Notes VARCHAR(MAX) = NULL,                      
+    @ClientSeriesType NVARCHAR(100) = NULL,                      
+    @AcquiredDate DateTime = NULL,                      
+    @FeePercentage FLOAT = NULL,                      
+    @BankFee MONEY = NULL,                      
+    @DepositAmount MONEY = NULL,                      
+    @NumberOfMonths INT = NULL,                      
+    @PaymentProcessorName NVARCHAR(100) = NULL,                      
+    @DepositMethod NVARCHAR(100) = NULL,                      
+    @Hardship NVARCHAR(500) = NULL,                      
+    @CampaignID VARCHAR(100) = NULL,                  
+ @PlanName VARCHAR(100) = NULL,              
+    @AssignedCompany VARCHAR(100) = NULL,                    
+    @CreditScore VARCHAR(200) = NULL,            
+    @Language VARCHAR(50) = NULL,        
+ @LWCNotes NVARCHAR(max) = NULL,        
+ @LWCDate SMALLDATETIME = NULL,      
+ @sDRTYP VARCHAR(50) = NULL,  
+ @PrgReasId VARCHAR(150) = NULL        
+AS                      
+BEGIN                      
+                      
+  DECLARE @CNIClientId BIGINT;                        
+                      
+    INSERT INTO SETUPCLT (NCAID, AffiliateClientMetaInfo, AffiliateGroup, PD1ST, PD1EN, DRDTED, SPDRDAY2, SPAMT1, SPAMT2, FNAME, MiddleName, LNAME, MaidenName, CLTSSI, DOB, COFNME, CoMiddleName, COLNME, CoMaidenName,                      
+    COCLTSSI, CODOB, HMEPH, WKPH, EMAIL, CoEmail, ADDR, CITY, STATE, ZIP, PADDR, PCITY, PSTATE, PZIP, BNK, CKRTENO, CKACCTNO, BNKTYP, FDREM1, FDREM2, NOTES, COMP, ACQDTE, DTELDREC, FEEP,                       
+    PD1AD, DRAMT, MONS, RESBNK, DRTYP, HARDSHIP, CampaignID, AssignedCompany, PlanName, VantageScore, DPPContactTriggered, [Language], PNOTE, PD3ST, sDRTYP, PRGREAS)                      
+    VALUES (@AffiliateId, @AffiliateClientMetaInfo, @SubAffiliateId, @FirstDepositDate, @LastDepositDate, @DepositDay, @SplitDepositDay, @SplitAmount1, @SplitAmount2, @FirstName, @MiddleName, @LastName, @MaidenName, @ClientSsn,                      
+    @ClientDateOfBirth, @CoFirstName, @CoMiddleName, @CoLastName, @CoMaidenName, @CoClientSsn, @CoClientDateOfBirth, @HomePhone, @WorkPhone, @ClientEmail, @CoClientEmail, @PhysicalAddress,                       
+    @PhysicalAddressCity, @PhysicalAddressState, @PhysicalAddressZIP, @MailingAddress, @MailingAddressCity, @MailingAddressState, @MailingAddressZIP, @BankName, @BankRoutingNumber, @BankAccountNumber,                      
+    @BankAccountType, @SalesRepEmail, @SalesRepEmail2, @Notes, @ClientSeriesType, @AcquiredDate, GetDate(), @FeePercentage, @BankFee, @DepositAmount, @NumberOfMonths, @PaymentProcessorName, @DepositMethod,                      
+    @Hardship, @CampaignID, @AssignedCompany, @PlanName, @CreditScore, 1, @Language, @LWCNotes, @LWCDate, @sDRTYP, @PrgReasId)                      
+                      
+ SET @CNIClientId = SCOPE_IDENTITY();                        
+                      
+ Select @CNIClientId AS [CNIClientId];                      
+END 
